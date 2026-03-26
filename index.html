@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  | Tech Mate </title>
+    <link href="https://fonts.googleapis.com/css2?family=Squada+One&family=Orbitron:wght@400;700;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #050505;
+            --border: rgba(255, 255, 255, 0.15);
+            --yt-color: #ff0000;
+            --ig-color: #e1306c;
+            --fb-color: #1877f2;
+            --tk-color: #00f2ea;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 100px 8%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 1;
+        }
+
+        section::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); 
+            z-index: -1;
+        }
+
+        #home { background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2000'); }
+        #about { background-image: url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=2000'); }
+        #socials { background-image: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2000'); }
+        #contact { background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000'); }
+
+        .separator {
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-red), transparent);
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        .rich-glass {
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(120px) saturate(210%) brightness(90%); 
+            -webkit-backdrop-filter: blur(120px) saturate(210%) brightness(90%);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 50px 40px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-family: 'Squada One', cursive; font-size: 2.4rem; color: var(--primary-red); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: #fff; text-decoration: none; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 700; transition: 0.3s; }
+        .hamburger { font-size: 1.8rem; color: var(--primary-red); cursor: pointer; display: none; }
+
+        /* --- Social Cards --- */
+        .social-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .social-box {
+            padding: 40px 35px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-box::before {
+            content: "";
+            position: absolute;
+            top: -100%; left: 0; width: 100%; height: 120px;
+            background: linear-gradient(transparent, currentColor, transparent);
+            opacity: 0.4;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan { 0% { top: -100%; } 100% { top: 200%; } }
+
+        .yt-box { color: var(--yt-color); }
+        .ig-box { color: var(--ig-color); }
+        .fb-box { color: var(--fb-color); }
+        .tk-box { color: var(--tk-color); }
+
+        .social-box i { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 0 0 20px currentColor; }
+        .social-box h4 { font-family: 'Orbitron'; font-weight: 900; font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+        .social-box p { font-weight: 700; color: #fff; opacity: 0.9; }
+
+        /* --- Ultra Deep Menu --- */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; height: 100vh; width: 100%;
+                background: rgba(0, 0, 0, 0.6); 
+                backdrop-filter: blur(120px) saturate(250%);
+                -webkit-backdrop-filter: blur(120px) saturate(250%);
+                flex-direction: column;
+                justify-content: center; align-items: center; 
+                transition: 0.7s cubic-bezier(0.85, 0, 0.15, 1);
+                z-index: 2000;
+                gap: 40px;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 2.2rem; font-weight: 900; }
+            .close-btn { position: absolute; top: 30px; right: 40px; font-size: 3rem; color: var(--primary-red); cursor: pointer; }
+        }
+
+        .profile-img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-red);
+            margin-bottom: 25px;
+            object-fit: cover;
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Tech Mate</a>
+        <ul class="nav-links" id="menu">
+            <div class="close-btn" onclick="toggle()">&times;</div>
+            <li><a href="#home" onclick="toggle()">HOME</a></li>
+            <li><a href="#about" onclick="toggle()">ABOUT</a></li>
+            <li><a href="#socials" onclick="toggle()">PROFILES</a></li>
+            <li><a href="#contact" onclick="toggle()">CONTACT</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggle()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-card rich-glass" data-aos="fade-up">
+            <img src="1000065371.png" alt="Tech Mate" class="profile-img">
+            <h1 style="font-family: 'Orbitron'; font-weight: 900; font-size: clamp(1.6rem, 6vw, 3.2rem); margin-bottom: 20px; line-height: 1.1;">
+                Young Tech Savvy Creating Content For <span style="color: var(--primary-red);">Great Nation</span>.
+            </h1>
+            <p style="font-weight: 700; font-size: 1.1rem; color: #fff;">
+                Unboxing gadgets, reviewing tech, and sharing exclusive app tricks.
+            </p>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section id="about">
+        <div class="rich-glass" data-aos="fade-up">
+            <h2 style="font-family: 'Orbitron'; font-weight: 900; text-align: center; margin-bottom: 30px; font-size: 2.5rem;">About Me</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;">
+                <div style="flex: 1.5; min-width: 280px;">
+                    <h3 style="color: var(--primary-red); margin-bottom: 15px; font-family: 'Orbitron'; font-weight: 700;">Meet TechMate</h3>
+                    <p style="font-weight: 500; line-height: 1.8; color: #fff; font-size: 1.05rem;">
+                        Tech is more than just a hobby for me—it's my passion. On this channel, I dive deep into the world of technology, bringing you comprehensive mobile reviews, unboxings, and expert digital tricks. Whether you're looking for professional gadget insights or simple app tutorials, I’m here to share it all with you in detail.
+                    </p>
+                </div>
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <i class="fas fa-microchip" style="font-size: 6rem; color: var(--primary-red); opacity: 0.6;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section id="socials">
+        <h2 style="font-family: 'Orbitron'; font-weight: 900; text-align: center; margin-bottom: 40px; font-size: 2.5rem;">Digital Footprint</h2>
+        <div class="social-container">
+            <a href="https://youtube.com/@techmate4" class="rich-glass social-box yt-box" data-aos="fade-up">
+                <i class="fab fa-youtube"></i>
+                <h4>YOUTUBE</h4>
+                <p>SUBSCRIBE</p>
+            </a>
+            <a href="https://www.tiktok.com/@techmate122" class="rich-glass social-box tk-box" data-aos="fade-up" data-aos-delay="100">
+                <i class="fab fa-tiktok"></i>
+                <h4>TIKTOK</h4>
+                <p>WATCH NOW</p>
+            </a>
+            <a href="https://www.instagram.com/techmate122" class="rich-glass social-box ig-box" data-aos="fade-up" data-aos-delay="200">
+                <i class="fab fa-instagram"></i>
+                <h4>INSTAGRAM</h4>
+                <p>FOLLOW ME</p>
+            </a>
+            <a href="https://www.facebook.com/share/1AjAEGtDbN/" class="rich-glass social-box fb-box" data-aos="fade-up" data-aos-delay="300">
+                <i class="fab fa-facebook"></i>
+                <h4>FACEBOOK</h4>
+                <p>COMMUNITY</p>
+            </a>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <section id="contact">
+        <div class="rich-glass" style="text-align: center;" data-aos="fade-up">
+            <h2 style="font-family: 'Orbitron'; font-weight: 900; font-size: 2.0rem;">Let's Collaborate</h2>
+            <p style="font-weight: 700; color: #fff; margin-top: 10px;">For business inquiries and branding:</p>
+            <a href="mailto:business.techmate@gmail.com" style="background: var(--primary-red); padding: 18px 40px; border-radius: 14px; color: white; text-decoration: none; font-family: 'Orbitron'; font-weight: 900; display: inline-block; margin-top: 25px; letter-spacing: 1px; box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);">SEND EMAIL</a>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; opacity: 0.8; font-family: 'Orbitron'; font-weight: 700;">
+        TECH MATE &copy; 2026 | ALL RIGHTS RESERVED
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        function toggle() { document.getElementById('menu').classList.toggle('active'); }
+    </script>
+</body>
+</html>
